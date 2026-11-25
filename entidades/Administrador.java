@@ -10,14 +10,15 @@ public class Administrador extends Usuario {
 
     @Override
     public void exibirMenu() {
-        System.out.println("=== ÁREA DO ADMINISTRADOR ===");
-        System.out.println("1 - Visualisar Animais Disponíveis");
-        System.out.println("2 - Solicitar Adoção");
-        System.out.println("3 - Consultar Minhas Solicitações");
-        System.out.println("4 - Participar de Eventos");
-        System.out.println("5 - Histórico de Participações");
-        System.out.println("6 - Notificações");
-        System.out.println("0 - Sair");
-    }
+    System.out.println("=== ÁREA DO ADMINISTRADOR ===");
+    System.out.println("1 - Gerenciar Animais");
+    System.out.println("2 - Gerenciar Usuários");
+    System.out.println("3 - Aprovar Adoções");
+    System.out.println("4 - Gerenciar Eventos");
+    System.out.println("5 - Relatórios");
+    System.out.println("6 - Estatísticas");
+    System.out.println("7 - Notificações");
+    System.out.println("0 - Sair");
+}
 
 }
