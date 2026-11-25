@@ -4,8 +4,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import excecoes.VagasEsgotadasException;
+import interfaces.Notificavel;
+import util.Constantes;
 
-public abstract class Atividade {
+public abstract class Atividade implements Notificavel {
     private String nome;
     private String descricao;
     private String local;
@@ -35,6 +37,23 @@ public abstract class Atividade {
         inscritos.add(voluntario);
         voluntario.registrarParticipacao(this);
        }
+    }
+
+    @Override
+    public boolean deveNotificar() {
+        LocalDate hoje = LocalDate.now();
+        LocalDate limite = hoje.plusDays(Constantes.DIAS_ALERTA_EVENTO);
+        return !this.data.isBefore(hoje) && !this.data.isAfter(limite);
+    }
+
+    @Override
+    public String gerarMensagem() {
+        return "Próximo evento: " + this.getTipo() + " - " + this.nome + " em " + this.data;
+    }
+
+    @Override
+    public String toString() {
+        return getTipo() + ": " + this.nome + " (" + this.data + ", " + this.local + ")";
     }
 
 }
