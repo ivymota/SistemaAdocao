@@ -56,25 +56,27 @@ public MenuPrincipal(UsuarioServico usuarioServico,
     }
 
     private void fazerLogin() {
-    String username = Entrada.lerTexto("Username: ");
-    String senha = Entrada.lerTexto("Senha: ");
-    try {
-        Usuario logado = this.usuarioServico.login(username, senha);
-        System.out.println("Bem-vindo(a), " + logado.getNome() + "!");
+        String username = Entrada.lerTexto("Username: ");
+        String senha = Entrada.lerTexto("Senha: ");
+        try {
+            Usuario logado = this.usuarioServico.login(username, senha);
+            System.out.println("Bem-vindo(a), " + logado.getNome() + "!");
 
-        if (logado instanceof Voluntario v) {
-            new MenuVoluntario(v, this.animalRepositorio, this.solicitacaoRepositorio,
-                               this.atividadeRepositorio, this.adocaoServico,
-                               this.notificacaoServico).iniciar();
-        } else if (logado instanceof Administrador adm) {
-            new MenuAdministrador(adm, this.animalRepositorio,
-                          this.solicitacaoRepositorio, this.relatorioServico).iniciar();
-        } else {
-            System.out.println("Menu deste perfil ainda não implementado.");
+            if (logado instanceof Voluntario v) {
+                new MenuVoluntario(v, this.animalRepositorio, this.solicitacaoRepositorio,
+                                this.atividadeRepositorio, this.adocaoServico,
+                                this.notificacaoServico).iniciar();
+            } else if (logado instanceof Administrador adm) {
+                new MenuAdministrador(adm, this.animalRepositorio,
+                            this.solicitacaoRepositorio, this.relatorioServico).iniciar();
+            } else if (logado instanceof Veterinario vet) {
+                new MenuVeterinario(vet, this.animalRepositorio).iniciar();
+            }else {
+                System.out.println("Menu deste perfil ainda não implementado.");
+            }
+        } catch (CredenciaisInvalidasException e) {
+            System.out.println(e.getMessage());
         }
-    } catch (CredenciaisInvalidasException e) {
-        System.out.println(e.getMessage());
-    }
 }
     private void cadastrar() {
         System.out.println("Cadastrar como: 1 - Voluntário | 2 - Veterinário");
